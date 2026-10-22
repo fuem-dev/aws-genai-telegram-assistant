@@ -3,6 +3,7 @@ import {
   type ConverseCommandOutput,
 } from "@aws-sdk/client-bedrock-runtime";
 import { classifyBedrockError } from "./bedrock-errors.js";
+import { BEDROCK_MODEL_ID } from "./bedrock-config.js";
 
 import { bedrockClient } from "./bedrock.js";
 import { createConverseCommand } from "./converse.js";
@@ -12,7 +13,7 @@ type SendConverse = (
 ) => Promise<ConverseCommandOutput>;
 
 export async function invokeModel(
-  modelId: string,
+  modelId: string = BEDROCK_MODEL_ID,
   send: SendConverse = (command) => bedrockClient.send(command)
 ): Promise<ConverseCommandOutput> {
   try {

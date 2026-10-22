@@ -1,35 +1,57 @@
+
 import {
   ConverseCommand,
   type ConverseCommandOutput,
 } from "@aws-sdk/client-bedrock-runtime";
 
-import { bedrockClient } from "./bedrock.js";
-import { createConverseCommand } from "./converse.js";
-import { classifyBedrockError } from "./bedrock-errors.js";
+import { invokeModel } from "./bedrock-service.js";
 
-type SendConverse = (
+// Simulamos una respuesta de Amazon Bedrock.
+const mockSend = async (
   command: ConverseCommand
-) => Promise<ConverseCommandOutput>;
+): Promise<ConverseCommandOutput> => {
+  console.log("Modelo utilizado:", command.input.modelId);
 
-export async function invokeModel(
-  modelId: string,
-  send: SendConverse = (command) => bedrockClient.send(command)
-): Promise<ConverseCommandOutput> {
-  try {
-    const command = createConverseCommand(modelId);
+  return {
+    $metadata: {
+      httpStatusCode: 200,
+    },
 
-    return await send(command);
-  } catch (error: unknown) {
-    const category = classifyBedrockError(error);
+    output: {
+      message: {
+        role: "assistant",
+        content: [
+          {
+            text: "AWS Lambda es un servicio de computación sin servidores.",
+          },
+        ],
+      },
+    },
 
-    if (error instanceof Error) {
-      console.error("Error al invocar Amazon Bedrock:", error.message);
-      console.error("Categoría del error:", category);
-    } else {
-      console.error("Error desconocido al invocar Amazon Bedrock");
-      console.error("Categoría del error:", category);
-    }
+    stopReason: "end_turn",
 
-    throw error;
-  }
+    usage: {
+      inputTokens: 10,
+      outputTokens: 15,
+      totalTokens: 25,
+    },
+
+    metrics: {
+      latencyMs: 120,
+    },
+  };
+};
+
+// Ejecutamos la prueba usando la respuesta simulada.
+async function main() {
+  const response = await invokeModel(undefined, mockSend);
+
+  console.log("HTTP Status:", response.$metadata.httpStatusCode);
+  console.log("Respuesta:", response.output?.message?.content?.[0]?.text);
+  console.log("Tokens de entrada:", response.usage?.inputTokens);
+  console.log("Tokens de salida:", response.usage?.outputTokens);
+  console.log("Tokens totales:", response.usage?.totalTokens);
+  console.log("Latencia:", response.metrics?.latencyMs, "ms");
 }
+
+main().catch(console.error);
