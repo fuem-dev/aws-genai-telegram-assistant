@@ -3,6 +3,8 @@ import { createConverseCommand } from "./converse.js";
 
 async function main() {
   const region = await bedrockClient.config.region();
+  const maxAttempts = await bedrockClient.config.maxAttempts();
+  console.log("Máximo de intentos:", maxAttempts);
 
   const command = createConverseCommand("test-model-id");
 

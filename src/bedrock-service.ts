@@ -2,6 +2,7 @@ import {
   ConverseCommand,
   type ConverseCommandOutput,
 } from "@aws-sdk/client-bedrock-runtime";
+import { classifyBedrockError } from "./bedrock-errors.js";
 
 import { bedrockClient } from "./bedrock.js";
 import { createConverseCommand } from "./converse.js";
@@ -19,6 +20,8 @@ export async function invokeModel(
 
     return await send(command);
   } catch (error: unknown) {
+    const category = classifyBedrockError(error);
+    console.error("Categoría del error:", category);
     if (error instanceof Error) {
       console.error("Error al invocar Amazon Bedrock:", error.message);
     } else {
