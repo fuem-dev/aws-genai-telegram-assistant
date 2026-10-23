@@ -11,6 +11,7 @@ async function main() {
     response.output?.message?.content?.[0]?.text
   );
 
+console.log("Motivo de finalización:", response.stopReason);
   console.log("Tokens de entrada:", response.usage?.inputTokens);
   console.log("Tokens de salida:", response.usage?.outputTokens);
   console.log("Latencia:", response.metrics?.latencyMs, "ms");
