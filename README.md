@@ -86,3 +86,27 @@ Las pruebas simuladas han sido satisfactorias, pero la inferencia real permanece
 **Semana 3 — Amazon Bedrock: en desarrollo.**
 
 Las siguientes etapas incorporarán progresivamente técnicas de prompt engineering, embeddings, RAG (Retrieval-Augmented Generation), Knowledge Bases, Agents y la integración con Telegram.
+
+## Cierre de Semana 3 — Amazon Bedrock
+
+Estado: trabajo local y conceptual completado.
+
+### Verificaciones satisfactorias
+- Cliente Bedrock Runtime y operación Converse.
+- Autenticación con AWS IAM Identity Center.
+- Configuración de Amazon Nova 2 Lite.
+- Pruebas simuladas de inferencia.
+- Clasificación y propagación de errores.
+- Reintentos automáticos del AWS SDK.
+- Diseño conceptual para integración con Telegram.
+- Refuerzo de selección de modelos, RAG y fine-tuning.
+
+### Prácticas pendientes por bloqueo de AWS
+- Obtener una inferencia exitosa con Amazon Nova 2 Lite.
+- Analizar una respuesta real: tokens, latencia y stopReason.
+
+Caso AWS Support: 179190750600189.
+
+### Seguimiento del aprendizaje
+Los conceptos se seguirán evaluando mediante recuperación espaciada.
+Una respuesta correcta inicial no implica dominio definitivo.
